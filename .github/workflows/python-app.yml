@@ -16,13 +16,20 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      POSTGRES_DB: postgres
+      POSTGRES_HOST: localhost
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ci-test-password
+      POSTGRES_PORT: 5432
+
     services:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: test
-          POSTGRES_PASSWORD: test
-          POSTGRES_DB: test
+          POSTGRES_DB: ${{ env.POSTGRES_DB }}
+          POSTGRES_USER: ${{ env.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ env.POSTGRES_PASSWORD }}
         ports: 
           - 5432:5432
         options: >-
@@ -30,9 +37,6 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-    
-    env:
-      DATABASE_URL: postgresql://test:test@localhost:5432/test
     
     steps:
       - name: Checkout code
